@@ -1,20 +1,14 @@
-const express=require("express");
+const express = require("express");
 
-const router=express.Router();
+const router = express.Router();
 
-const{
+const { askBot } = require("../Controllers/chatbotController");
 
-askBot
+// ==========================================
+// AI Chatbot Route
+// ==========================================
 
-}=require("../Controllers/chatbotController");
-
-router.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Chatbot API is working"
-  });
-});
-
+// Send Message to Chatbot
 router.post("/", askBot);
 
-module.exports=router;
+module.exports = router;

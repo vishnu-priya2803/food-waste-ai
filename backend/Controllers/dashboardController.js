@@ -1,61 +1,109 @@
 const Food = require("../models/Food");
 const NGO = require("../models/ngo");
 const Volunteer = require("../models/volunteer");
+const User = require("../models/User");
+
+// ============================================
+// Dashboard
+// ============================================
 
 const getDashboard = async (req, res) => {
   try {
 
-    const totalFood = await Food.countDocuments();
+    // ============================
+    // Counts
+    // ============================
 
-    const availableFood = await Food.countDocuments({
+    const totalFoods = await Food.countDocuments();
+
+    const availableFoods = await Food.countDocuments({
       status: "Available",
     });
 
-    const deliveredFood = await Food.countDocuments({
+    const acceptedFoods = await Food.countDocuments({
+      status: "Accepted",
+    });
+
+    const deliveredFoods = await Food.countDocuments({
       status: "Delivered",
     });
 
-    const ngoCount = await NGO.countDocuments();
+    const totalNGOs = await NGO.countDocuments();
 
-    const volunteerCount = await Volunteer.countDocuments();
+    const totalVolunteers = await Volunteer.countDocuments();
 
-    res.json({
+    const totalUsers = await User.countDocuments();
+
+    // ============================
+    // Recent Data
+    // ============================
+
+    const recentFoods = await Food.find()
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    const recentNGOs = await NGO.find()
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    const recentVolunteers = await Volunteer.find()
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    const recentUsers = await User.find()
+      .select("-password")
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    // ============================
+    // Response
+    // ============================
+
+    res.status(200).json({
+
       success: true,
 
       dashboard: {
 
-        totalFood,
+        totalFoods,
 
-        availableFood,
+        availableFoods,
 
-        deliveredFood,
+        acceptedFoods,
 
-        ngoCount,
+        deliveredFoods,
 
-        volunteerCount
+        totalNGOs,
 
-      }
+        totalVolunteers,
+
+        totalUsers
+
+      },
+
+      recentFoods,
+
+      recentNGOs,
+
+      recentVolunteers,
+
+      recentUsers
 
     });
 
-  }
-
-  catch (err) {
+  } catch (error) {
 
     res.status(500).json({
 
-      success:false,
+      success: false,
 
-      message:err.message
+      message: error.message
 
     });
 
   }
-
 };
 
-module.exports={
-
-getDashboard
-
+module.exports = {
+  getDashboard
 };

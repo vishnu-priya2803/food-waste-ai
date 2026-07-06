@@ -2,6 +2,10 @@ const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
   {
+    // =====================================
+    // Basic Information
+    // =====================================
+
     name: {
       type: String,
       required: true,
@@ -12,7 +16,13 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
       trim: true,
+    },
+
+    password: {
+      type: String,
+      required: true,
     },
 
     phone: {
@@ -21,16 +31,24 @@ const userSchema = new mongoose.Schema(
       unique: true,
     },
 
-    password: {
-      type: String,
-      required: true,
-    },
+    // =====================================
+    // Role
+    // =====================================
 
     role: {
       type: String,
-      enum: ["Donor", "NGO", "Volunteer", "Admin"],
+      enum: [
+        "Admin",
+        "Donor",
+        "NGO",
+        "Volunteer",
+      ],
       default: "Donor",
     },
+
+    // =====================================
+    // Address
+    // =====================================
 
     address: {
       type: String,
@@ -52,10 +70,92 @@ const userSchema = new mongoose.Schema(
       default: "",
     },
 
+    latitude: {
+      type: Number,
+      default: 0,
+    },
+
+    longitude: {
+      type: Number,
+      default: 0,
+    },
+
+    // =====================================
+    // Profile
+    // =====================================
+
+    profileImage: {
+      type: String,
+      default: "",
+    },
+
+    gender: {
+      type: String,
+      enum: ["Male", "Female", "Other"],
+      default: "Other",
+    },
+
+    dateOfBirth: {
+      type: String,
+      default: "",
+    },
+
+    // =====================================
+    // Statistics
+    // =====================================
+
+    totalDonations: {
+      type: Number,
+      default: 0,
+    },
+
+    acceptedDonations: {
+      type: Number,
+      default: 0,
+    },
+
+    deliveredDonations: {
+      type: Number,
+      default: 0,
+    },
+
+    totalFoodDonated: {
+      type: Number,
+      default: 0,
+    },
+
+    // =====================================
+    // Account
+    // =====================================
+
     status: {
       type: String,
-      enum: ["Active", "Inactive"],
+      enum: ["Active", "Blocked"],
       default: "Active",
+    },
+
+    verified: {
+      type: Boolean,
+      default: false,
+    },
+
+    lastLogin: {
+      type: Date,
+      default: null,
+    },
+
+    // =====================================
+    // AI
+    // =====================================
+
+    aiScore: {
+      type: Number,
+      default: 0,
+    },
+
+    aiRecommendation: {
+      type: String,
+      default: "",
     },
   },
   {
@@ -63,4 +163,5 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("User", userSchema);
+module.exports =
+  mongoose.models.User || mongoose.model("User", userSchema);

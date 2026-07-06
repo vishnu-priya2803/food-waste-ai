@@ -1,10 +1,10 @@
 import {useEffect,useState} from "react";
 
-import API from "../services/api";
+import API from "../../services/api";
 
-import Navbar from "../components/Navbar";
+import Navbar from "../../components/Navbar/Navbar";
 
-import Footer from "../components/Footer";
+import Footer from "../../components/Footer/Footer";
 
 function Dashboard(){
 

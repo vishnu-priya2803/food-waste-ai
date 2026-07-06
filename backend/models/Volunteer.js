@@ -2,6 +2,10 @@ const mongoose = require("mongoose");
 
 const volunteerSchema = new mongoose.Schema(
   {
+    // =====================================
+    // Basic Information
+    // =====================================
+
     name: {
       type: String,
       required: true,
@@ -12,7 +16,13 @@ const volunteerSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
       trim: true,
+    },
+
+    password: {
+      type: String,
+      default: "",
     },
 
     phone: {
@@ -21,9 +31,18 @@ const volunteerSchema = new mongoose.Schema(
       unique: true,
     },
 
+    // =====================================
+    // Address
+    // =====================================
+
+    address: {
+      type: String,
+      default: "",
+    },
+
     area: {
       type: String,
-      required: true,
+      default: "",
     },
 
     city: {
@@ -51,16 +70,116 @@ const volunteerSchema = new mongoose.Schema(
       default: 0,
     },
 
-    status: {
-      type: String,
-      enum: ["Available", "Busy", "Offline"],
-      default: "Available",
-    },
+    // =====================================
+    // Vehicle Information
+    // =====================================
 
     vehicleType: {
       type: String,
-      enum: ["Bike", "Scooter", "Car", "Bicycle", "Other"],
+      enum: [
+        "Bike",
+        "Scooter",
+        "Car",
+        "Bicycle",
+        "Other"
+      ],
       default: "Bike",
+    },
+
+    vehicleNumber: {
+      type: String,
+      default: "",
+    },
+
+    drivingLicense: {
+      type: String,
+      default: "",
+    },
+
+    // =====================================
+    // Delivery Information
+    // =====================================
+
+    assignedFood: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Food",
+      default: null,
+    },
+
+    totalDeliveries: {
+      type: Number,
+      default: 0,
+    },
+
+    completedDeliveries: {
+      type: Number,
+      default: 0,
+    },
+
+    // =====================================
+    // Volunteer Status
+    // =====================================
+
+    status: {
+      type: String,
+      enum: [
+        "Available",
+        "Busy",
+        "Offline"
+      ],
+      default: "Available",
+    },
+
+    // =====================================
+    // Live Tracking
+    // =====================================
+
+    currentLatitude: {
+      type: Number,
+      default: 0,
+    },
+
+    currentLongitude: {
+      type: Number,
+      default: 0,
+    },
+
+    lastLocationUpdate: {
+      type: Date,
+      default: Date.now,
+    },
+
+    // =====================================
+    // Profile
+    // =====================================
+
+    profileImage: {
+      type: String,
+      default: "",
+    },
+
+    verified: {
+      type: Boolean,
+      default: false,
+    },
+
+    rating: {
+      type: Number,
+      default: 5,
+    },
+
+    // =====================================
+    // AI Recommendation
+    // =====================================
+
+    aiScore: {
+      type: Number,
+      default: 0,
+    },
+
+    aiRecommendation: {
+      type: String,
+      default: "",
     },
   },
   {
@@ -69,5 +188,4 @@ const volunteerSchema = new mongoose.Schema(
 );
 
 module.exports =
-  mongoose.models.Volunteer ||
-  mongoose.model("Volunteer", volunteerSchema);
+  mongoose.models.Volunteer || mongoose.model("Volunteer", volunteerSchema);

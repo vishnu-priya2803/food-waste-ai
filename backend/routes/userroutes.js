@@ -1,33 +1,82 @@
 const express = require("express");
+
 const router = express.Router();
 
+// ==========================================
+// Controllers
+// ==========================================
+
 const {
-  registerUser,
-  loginUser,
+  addUser,
   getUsers,
   getUserById,
   updateUser,
   deleteUser,
+  userDashboard,
+  userStatistics,
 } = require("../Controllers/userController");
 
+// ==========================================
+// Middleware
+// ==========================================
+
 const authMiddleware = require("../middleware/authMiddleware");
+const roleMiddleware = require("../middleware/roleMiddleware");
+
+// ==========================================
+// Public Routes
+// ==========================================
 
 // Register User
-router.post("/register", registerUser);
+router.post("/", addUser);
 
-// Login User
-router.post("/login", loginUser);
+// ==========================================
+// Protected Routes
+// ==========================================
 
-// Get All Users
-router.get("/all", authMiddleware, getUsers);
+// User Dashboard
+router.get(
+  "/dashboard",
+  authMiddleware,
+  userDashboard
+);
+
+// User Statistics (Admin Only)
+router.get(
+  "/statistics",
+  authMiddleware,
+  roleMiddleware("Admin"),
+  userStatistics
+);
+
+// Get All Users (Admin Only)
+router.get(
+  "/",
+  authMiddleware,
+  roleMiddleware("Admin"),
+  getUsers
+);
 
 // Get User By ID
-router.get("/:id", authMiddleware, getUserById);
+router.get(
+  "/:id",
+  authMiddleware,
+  getUserById
+);
 
 // Update User
-router.put("/update/:id", authMiddleware, updateUser);
+router.put(
+  "/:id",
+  authMiddleware,
+  updateUser
+);
 
-// Delete User
-router.delete("/delete/:id", authMiddleware, deleteUser);
+// Delete User (Admin Only)
+router.delete(
+  "/:id",
+  authMiddleware,
+  roleMiddleware("Admin"),
+  deleteUser
+);
 
 module.exports = router;

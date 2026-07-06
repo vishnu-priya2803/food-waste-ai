@@ -1,96 +1,67 @@
 const User = require("../models/User");
+const Food = require("../models/Food");
 
+// ==========================================
 // Register User
-const registerUser = async (req, res) => {
+// ==========================================
+
+const addUser = async (req, res) => {
   try {
-    const { name, email, phone, password, role } = req.body;
 
-    // Check if user already exists
-    const existingUser = await User.findOne({ email });
-
-    if (existingUser) {
-      return res.status(400).json({
-        success: false,
-        message: "User already exists",
-      });
-    }
-
-    // Create new user
-    const newUser = new User({
-      name,
-      email,
-      phone,
-      password,
-      role,
-    });
-
-    await newUser.save();
+    const user = await User.create(req.body);
 
     res.status(201).json({
       success: true,
       message: "User Registered Successfully",
-      data: newUser,
+      user,
     });
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: "Registration Failed",
-      error: error.message,
+      message: error.message,
     });
+
   }
 };
 
-// Login User
-const loginUser = async (req, res) => {
-  try {
-    const { email, password } = req.body;
-
-    const user = await User.findOne({ email, password });
-
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid Email or Password",
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      message: "Login Successful",
-      data: user,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Login Failed",
-      error: error.message,
-    });
-  }
-};
-
+// ==========================================
 // Get All Users
+// ==========================================
+
 const getUsers = async (req, res) => {
   try {
-    const users = await User.find();
+
+    const users = await User.find()
+      .select("-password")
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
-      count: users.length,
-      data: users,
+      totalUsers: users.length,
+      users,
     });
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: "Error Fetching Users",
-      error: error.message,
+      message: error.message,
     });
+
   }
 };
 
+// ==========================================
 // Get User By ID
+// ==========================================
+
 const getUserById = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
+
+    const user = await User.findById(req.params.id)
+      .select("-password");
 
     if (!user) {
       return res.status(404).json({
@@ -101,27 +72,36 @@ const getUserById = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: user,
+      user,
     });
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: "Error Fetching User",
-      error: error.message,
+      message: error.message,
     });
+
   }
 };
 
+// ==========================================
 // Update User
+// ==========================================
+
 const updateUser = async (req, res) => {
   try {
-    const updatedUser = await User.findByIdAndUpdate(
+
+    const user = await User.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
-    );
+      {
+        new: true,
+        runValidators: true,
+      }
+    ).select("-password");
 
-    if (!updatedUser) {
+    if (!user) {
       return res.status(404).json({
         success: false,
         message: "User Not Found",
@@ -131,23 +111,29 @@ const updateUser = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "User Updated Successfully",
-      data: updatedUser,
+      user,
     });
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: "Update Failed",
-      error: error.message,
+      message: error.message,
     });
+
   }
 };
 
+// ==========================================
 // Delete User
+// ==========================================
+
 const deleteUser = async (req, res) => {
   try {
-    const deletedUser = await User.findByIdAndDelete(req.params.id);
 
-    if (!deletedUser) {
+    const user = await User.findByIdAndDelete(req.params.id);
+
+    if (!user) {
       return res.status(404).json({
         success: false,
         message: "User Not Found",
@@ -158,20 +144,148 @@ const deleteUser = async (req, res) => {
       success: true,
       message: "User Deleted Successfully",
     });
+
   } catch (error) {
+
     res.status(500).json({
       success: false,
-      message: "Delete Failed",
-      error: error.message,
+      message: error.message,
     });
+
+  }
+};
+
+// ==========================================
+// User Dashboard
+// ==========================================
+
+const userDashboard = async (req, res) => {
+  try {
+
+    const totalUsers = await User.countDocuments();
+
+    const totalFoodDonations = await Food.countDocuments();
+
+    const availableFoods = await Food.countDocuments({
+      status: "Available",
+    });
+
+    const acceptedFoods = await Food.countDocuments({
+      status: "Accepted",
+    });
+
+    const deliveredFoods = await Food.countDocuments({
+      status: "Delivered",
+    });
+
+    const recentUsers = await User.find()
+      .select("-password")
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    res.status(200).json({
+
+      success: true,
+
+      dashboard: {
+
+        totalUsers,
+
+        totalFoodDonations,
+
+        availableFoods,
+
+        acceptedFoods,
+
+        deliveredFoods,
+
+      },
+
+      recentUsers,
+
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+
+      success: false,
+
+      message: error.message,
+
+    });
+
+  }
+};
+
+// ==========================================
+// User Statistics
+// ==========================================
+
+const userStatistics = async (req, res) => {
+  try {
+
+    const adminCount = await User.countDocuments({
+      role: "Admin",
+    });
+
+    const donorCount = await User.countDocuments({
+      role: "Donor",
+    });
+
+    const ngoCount = await User.countDocuments({
+      role: "NGO",
+    });
+
+    const volunteerCount = await User.countDocuments({
+      role: "Volunteer",
+    });
+
+    res.status(200).json({
+
+      success: true,
+
+      statistics: {
+
+        adminCount,
+
+        donorCount,
+
+        ngoCount,
+
+        volunteerCount,
+
+      },
+
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+
+      success: false,
+
+      message: error.message,
+
+    });
+
   }
 };
 
 module.exports = {
-  registerUser,
-  loginUser,
+
+  addUser,
+
   getUsers,
+
   getUserById,
+
   updateUser,
+
   deleteUser,
+
+  userDashboard,
+
+  userStatistics,
+
 };

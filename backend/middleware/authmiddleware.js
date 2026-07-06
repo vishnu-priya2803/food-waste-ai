@@ -1,25 +1,63 @@
-const authMiddleware = (req, res, next) => {
-  try {
-    // Get user ID from request header
-    const userId = req.header("userId");
+const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
-    if (!userId) {
+// ==========================================
+// Authentication Middleware
+// ==========================================
+
+const authMiddleware = async (req, res, next) => {
+  try {
+
+    // Get Authorization Header
+    const authHeader = req.headers.authorization;
+
+    // Check Header
+    if (!authHeader) {
       return res.status(401).json({
         success: false,
-        message: "Access Denied. User ID is missing.",
+        message: "Authorization header missing"
       });
     }
 
-    // Save user ID for next middleware/controller
-    req.userId = userId;
+    // Check Bearer Token
+    if (!authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid token format"
+      });
+    }
+
+    // Extract Token
+    const token = authHeader.split(" ")[1];
+
+    // Verify Token
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
+
+    // Find User
+    const user = await User.findById(decoded.id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found"
+      });
+    }
+
+    // Save Logged In User
+    req.user = user;
 
     next();
+
   } catch (error) {
-    res.status(500).json({
+
+    return res.status(401).json({
       success: false,
-      message: "Authentication Error",
-      error: error.message,
+      message: "Invalid or Expired Token"
     });
+
   }
 };
 

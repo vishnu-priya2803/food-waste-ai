@@ -1,13 +1,26 @@
-const express=require("express");
+const express = require("express");
 
-const router=express.Router();
+const router = express.Router();
 
+// Controller
 const {
+  getDashboard,
+} = require("../Controllers/dashboardController");
 
-getDashboard
+// Middleware
+const authMiddleware = require("../middleware/authMiddleware");
+const roleMiddleware = require("../middleware/roleMiddleware");
 
-}=require("../Controllers/dashboardController");
+// ==========================================
+// Dashboard Routes
+// ==========================================
 
-router.get("/",getDashboard);
+// Admin Dashboard
+router.get(
+  "/",
+  authMiddleware,
+  roleMiddleware("Admin"),
+  getDashboard
+);
 
-module.exports=router;
+module.exports = router;
