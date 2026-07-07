@@ -1,22 +1,86 @@
-function DashboardCard({ title, value, color }) {
-  return (
-    <div
-      style={{
-        width: "250px",
-        padding: "20px",
-        margin: "15px",
-        borderRadius: "10px",
-        backgroundColor: color || "#2E7D32",
-        color: "white",
-        textAlign: "center",
-        boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-      }}
-    >
-      <h3>{title}</h3>
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import "./DashboardCards.css";
 
-      <h1>{value}</h1>
+function DashboardCards() {
+
+  const [dashboard, setDashboard] = useState({
+    totalFood: 0,
+    availableFood: 0,
+    deliveredFood: 0,
+    ngoCount: 0,
+    volunteerCount: 0,
+    userCount: 0,
+  });
+
+  useEffect(() => {
+    getDashboard();
+  }, []);
+
+  const getDashboard = async () => {
+    try {
+
+      const token = localStorage.getItem("token");
+
+      const res = await axios.get(
+        "http://localhost:5000/api/dashboard",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setDashboard(res.data.dashboard);
+
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return (
+
+    <div className="dashboard-cards">
+
+      <div className="dashboard-card">
+        <h2>🍱</h2>
+        <h3>{dashboard.totalFood}</h3>
+        <p>Total Food</p>
+      </div>
+
+      <div className="dashboard-card">
+        <h2>✅</h2>
+        <h3>{dashboard.availableFood}</h3>
+        <p>Available Food</p>
+      </div>
+
+      <div className="dashboard-card">
+        <h2>🚚</h2>
+        <h3>{dashboard.deliveredFood}</h3>
+        <p>Delivered Food</p>
+      </div>
+
+      <div className="dashboard-card">
+        <h2>🏢</h2>
+        <h3>{dashboard.ngoCount}</h3>
+        <p>NGOs</p>
+      </div>
+
+      <div className="dashboard-card">
+        <h2>🚴</h2>
+        <h3>{dashboard.volunteerCount}</h3>
+        <p>Volunteers</p>
+      </div>
+
+      <div className="dashboard-card">
+        <h2>👤</h2>
+        <h3>{dashboard.userCount}</h3>
+        <p>Users</p>
+      </div>
+
     </div>
+
   );
 }
 
-export default DashboardCard;
+export default DashboardCards;

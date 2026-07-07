@@ -1,76 +1,108 @@
-import { useEffect, useState } from "react";
-import API from "../services/api";
-import Navbar from "../components/Navbar/Navbar";
-import Footer from "../components/Footer/Footer";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer";
+import Loader from "../../components/Loader/Loader";
+import FoodCard from "../../components/FoodCard/FoodCard";
 
 function FoodList() {
-  const [foods, setFoods] = useState([]);
 
-  useEffect(() => {
-    fetchFoods();
-  }, []);
+    const [foods, setFoods] = useState([]);
 
-  const fetchFoods = async () => {
-  try {
-    const response = await API.get("/food");
-    setFoods(response.data.foods);
-  } catch (error) {
-    console.log(error);
-  }
-};
+    const [loading, setLoading] = useState(true);
 
-  return (
-    <>
-      <Navbar />
+    useEffect(() => {
 
-      <div style={{ padding: "30px" }}>
-        <h1 align="center">Food Donations</h1>
+        getFoods();
 
-        <table
-          border="1"
-          cellPadding="10"
-          cellSpacing="0"
-          width="100%"
-          style={{ borderCollapse: "collapse" }}
+    }, []);
+
+    const getFoods = async () => {
+
+        try {
+
+            const res = await axios.get(
+
+                "http://localhost:5000/api/food"
+
+            );
+
+            setFoods(res.data.foods);
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+        finally{
+
+            setLoading(false);
+
+        }
+
+    };
+
+    if(loading){
+
+        return <Loader/>;
+
+    }
+
+    return(
+
+        <>
+
+        <Navbar/>
+
+        <div style={{padding:"30px"}}>
+
+        <h1 style={{color:"#2E7D32"}}>
+
+        Available Food Donations
+
+        </h1>
+
+        <div
+        style={{
+            display:"flex",
+            flexWrap:"wrap",
+            justifyContent:"center",
+            gap:"20px"
+        }}
         >
-          <thead style={{ background: "#2E7D32", color: "white" }}>
-            <tr>
-              <th>S.No</th>
-              <th>Food Name</th>
-              <th>Quantity</th>
-              <th>Location</th>
-              <th>Expiry</th>
-              <th>Donor</th>
-              <th>Phone</th>
-              <th>Food Type</th>
-              <th>Status</th>
-              <th>Receiver</th>
-              <th>Receiver Phone</th>
-              <th>Received By</th>
-            </tr>
-          </thead>
 
-          <tbody>
-            {foods.map((food, index) => (
-              <tr key={food._id}>
-                <td>{index + 1}</td>
-                <td>{food.foodName}</td>
-                <td>{food.quantity}</td>
-                <td>{food.location}</td>
-                <td>{food.expiry}</td>
-                <td>{food.donorName}</td>
-                <td>{food.donorPhone}</td>
-                <td>{food.foodType}</td>
-                <td>{food.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+        {
 
-      <Footer />
-    </>
-  );
+        foods.map((food)=>(
+
+        <FoodCard
+
+        key={food._id}
+
+        food={food}
+
+        refreshFoods={getFoods}
+
+        />
+
+        ))
+
+        }
+
+        </div>
+
+        </div>
+
+        <Footer/>
+
+        </>
+
+    );
+
 }
 
 export default FoodList;

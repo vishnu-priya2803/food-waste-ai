@@ -1,195 +1,212 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
+
+import "./Register.css";
 
 function Register() {
-  const navigate = useNavigate();
 
-  const [user, setUser] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-    role: "Donor",
-  });
+    const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    setUser({
-      ...user,
-      [e.target.name]: e.target.value,
-    });
-  };
+    const [formData, setFormData] = useState({
 
-  const handleRegister = async (e) => {
-    e.preventDefault();
-
-    try {
-      const response = await axios.post(
-        "http://localhost:5000/api/users/register",
-        user
-      );
-
-      alert(response.data.message);
-
-      setUser({
         name: "",
+
         email: "",
+
         phone: "",
+
         password: "",
-        role: "Donor",
-      });
 
-      navigate("/login");
-    } catch (error) {
-      console.log(error);
+        confirmPassword: "",
 
-      if (error.response) {
-        alert(error.response.data.message);
-      } else {
-        alert("Registration Failed");
-      }
-    }
-  };
+        role: "Donor"
 
-  return (
-    <>
-      <Navbar />
+    });
 
-      <div
-        style={{
-          width: "500px",
-          margin: "40px auto",
-          padding: "30px",
-          backgroundColor: "#f5f5f5",
-          borderRadius: "10px",
-          boxShadow: "0px 4px 8px rgba(0,0,0,0.2)",
-        }}
-      >
-        <h1
-          style={{
-            textAlign: "center",
-            color: "#2E7D32",
-          }}
-        >
-          Register
-        </h1>
+    const handleChange = (e) => {
 
-        <form onSubmit={handleRegister}>
+        setFormData({
 
-          <label>Full Name</label>
+            ...formData,
 
-          <input
-            type="text"
-            name="name"
-            value={user.name}
-            onChange={handleChange}
-            required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-            }}
-          />
+            [e.target.name]: e.target.value
 
-          <label>Email</label>
+        });
 
-          <input
-            type="email"
-            name="email"
-            value={user.email}
-            onChange={handleChange}
-            required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-            }}
-          />
+    };
 
-          <label>Phone Number</label>
+    const handleSubmit = async (e) => {
 
-          <input
-            type="text"
-            name="phone"
-            value={user.phone}
-            onChange={handleChange}
-            required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-            }}
-          />
+        e.preventDefault();
 
-          <label>Password</label>
+        if (formData.password !== formData.confirmPassword) {
 
-          <input
-            type="password"
-            name="password"
-            value={user.password}
-            onChange={handleChange}
-            required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-            }}
-          />
+            alert("Passwords do not match");
 
-          <label>Select Role</label>
+            return;
 
-          <select
-            name="role"
-            value={user.role}
-            onChange={handleChange}
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "20px",
-            }}
-          >
-            <option value="Donor">Donor</option>
-            <option value="NGO">NGO</option>
-            <option value="Volunteer">Volunteer</option>
-          </select>
+        }
 
-          <button
-            type="submit"
-            style={{
-              width: "100%",
-              padding: "12px",
-              backgroundColor: "#2E7D32",
-              color: "white",
-              border: "none",
-              borderRadius: "5px",
-              fontSize: "16px",
-              cursor: "pointer",
-            }}
-          >
-            Register
-          </button>
+        try {
 
-        </form>
+            const res = await axios.post(
 
-        <p
-          style={{
-            textAlign: "center",
-            marginTop: "20px",
-          }}
-        >
-          Already have an account?{" "}
-          <Link to="/login">
-            Login
-          </Link>
-        </p>
+                "http://localhost:5000/api/auth/register",
 
-      </div>
+                formData
 
-      <Footer />
-    </>
-  );
+            );
+
+            alert(res.data.message || "Registration Successful");
+
+            navigate("/login");
+
+        }
+
+        catch (error) {
+
+            alert(
+
+                error.response?.data?.message ||
+
+                "Registration Failed"
+
+            );
+
+        }
+
+    };
+
+    return (
+
+        <div className="register-container">
+
+            <form
+                className="register-form"
+                onSubmit={handleSubmit}
+            >
+
+                <h2>Create Account</h2>
+
+                <input
+
+                    type="text"
+
+                    name="name"
+
+                    placeholder="Full Name"
+
+                    value={formData.name}
+
+                    onChange={handleChange}
+
+                    required
+
+                />
+
+                <input
+
+                    type="email"
+
+                    name="email"
+
+                    placeholder="Email"
+
+                    value={formData.email}
+
+                    onChange={handleChange}
+
+                    required
+
+                />
+
+                <input
+
+                    type="text"
+
+                    name="phone"
+
+                    placeholder="Phone Number"
+
+                    value={formData.phone}
+
+                    onChange={handleChange}
+
+                    required
+
+                />
+
+                <select
+
+                    name="role"
+
+                    value={formData.role}
+
+                    onChange={handleChange}
+
+                >
+
+                    <option value="Donor">Donor</option>
+
+                    <option value="NGO">NGO</option>
+
+                    <option value="Volunteer">Volunteer</option>
+
+                </select>
+
+                <input
+
+                    type="password"
+
+                    name="password"
+
+                    placeholder="Password"
+
+                    value={formData.password}
+
+                    onChange={handleChange}
+
+                    required
+
+                />
+
+                <input
+
+                    type="password"
+
+                    name="confirmPassword"
+
+                    placeholder="Confirm Password"
+
+                    value={formData.confirmPassword}
+
+                    onChange={handleChange}
+
+                    required
+
+                />
+
+                <button type="submit">
+
+                    Register
+
+                </button>
+
+                <p>
+
+                    Already have an account?
+
+                    <Link to="/login"> Login</Link>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    );
+
 }
 
 export default Register;

@@ -1,80 +1,195 @@
-function FoodCard({ food }) {
+import React from "react";
+import axios from "axios";
+import "./FoodCard.css";
+
+function FoodCard({ food, refreshFoods }) {
+
+  const token = localStorage.getItem("token");
+
+  // ==========================
+  // Accept Food
+  // ==========================
+
+  const acceptFood = async () => {
+
+    try {
+
+      await axios.put(
+
+        `http://localhost:5000/api/food/accept/${food._id}`,
+
+        {},
+
+        {
+
+          headers: {
+
+            Authorization: `Bearer ${token}`
+
+          }
+
+        }
+
+      );
+
+      alert("Food Accepted Successfully");
+
+      refreshFoods();
+
+    }
+
+    catch (error) {
+
+      console.log(error);
+
+      alert("Unable to accept food");
+
+    }
+
+  };
+
+  // ==========================
+  // Delete Food
+  // ==========================
+
+  const deleteFood = async () => {
+
+    if (!window.confirm("Delete this food donation?"))
+
+      return;
+
+    try {
+
+      await axios.delete(
+
+        `http://localhost:5000/api/food/${food._id}`,
+
+        {
+
+          headers: {
+
+            Authorization: `Bearer ${token}`
+
+          }
+
+        }
+
+      );
+
+      alert("Food Deleted");
+
+      refreshFoods();
+
+    }
+
+    catch (error) {
+
+      console.log(error);
+
+    }
+
+  };
+
   return (
-    <div
-      style={{
-        width: "320px",
-        margin: "20px",
-        padding: "20px",
-        borderRadius: "12px",
-        backgroundColor: "#ffffff",
-        boxShadow: "0px 4px 10px rgba(0,0,0,0.2)",
-        border: "1px solid #ddd",
-      }}
-    >
-      <h2 style={{ color: "#2E7D32", textAlign: "center" }}>
-        {food.foodName}
-      </h2>
 
-      <hr />
+    <div className="food-card">
 
-      <p>
-        <strong>Quantity:</strong> {food.quantity}
-      </p>
+      <img
 
-      <p>
-        <strong>Location:</strong> {food.location}
-      </p>
+        src={
+          food.image
+            ? `http://localhost:5000/uploads/food/${food.image}`
+            : "https://via.placeholder.com/300x180"
+        }
 
-      <p>
-        <strong>Expiry:</strong> {food.expiry}
-      </p>
+        alt={food.foodName}
 
-      <p>
-        <strong>Donor:</strong> {food.donorName || "Anonymous"}
-      </p>
+      />
 
-      <p>
-        <strong>Phone:</strong> {food.donorPhone || "Not Available"}
-      </p>
+      <div className="food-content">
 
-      <p>
-        <strong>Food Type:</strong> {food.foodType || "Veg"}
-      </p>
+        <h2>{food.foodName}</h2>
 
-      <p>
-        <strong>Status:</strong>
-        <span
-          style={{
-            color:
-              food.status === "Available"
-                ? "green"
-                : food.status === "Requested"
-                ? "orange"
-                : "red",
-            fontWeight: "bold",
-          }}
-        >
-          {" "}
-          {food.status}
-        </span>
-      </p>
+        <p>
 
-      <button
-        style={{
-          width: "100%",
-          padding: "10px",
-          backgroundColor: "#2E7D32",
-          color: "white",
-          border: "none",
-          borderRadius: "5px",
-          cursor: "pointer",
-          marginTop: "10px",
-        }}
-      >
-        Request Food
-      </button>
+          <b>Quantity:</b> {food.quantity}
+
+        </p>
+
+        <p>
+
+          <b>Food Type:</b> {food.foodType}
+
+        </p>
+
+        <p>
+
+          <b>Location:</b> {food.location}
+
+        </p>
+
+        <p>
+
+          <b>Expiry:</b> {food.expiry}
+
+        </p>
+
+        <p>
+
+          <b>Donor:</b> {food.donorName}
+
+        </p>
+
+        <p>
+
+          <b>Status:</b>
+
+          <span className="status">
+
+            {food.status}
+
+          </span>
+
+        </p>
+
+        <div className="food-buttons">
+
+          {food.status === "Available" && (
+
+            <button
+
+              className="accept-btn"
+
+              onClick={acceptFood}
+
+            >
+
+              Accept
+
+            </button>
+
+          )}
+
+          <button
+
+            className="delete-btn"
+
+            onClick={deleteFood}
+
+          >
+
+            Delete
+
+          </button>
+
+        </div>
+
+      </div>
+
     </div>
+
   );
+
 }
 
 export default FoodCard;

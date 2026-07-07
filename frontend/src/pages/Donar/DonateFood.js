@@ -1,185 +1,191 @@
-import { useState } from "react";
-import API from "../../services/api";
+import React, { useState } from "react";
+import axios from "axios";
+
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 
 function DonateFood() {
-  const [foodData, setFoodData] = useState({
-    foodName: "",
-    quantity: "",
-    location: "",
-    expiry: "",
-    donorName: "",
-    donorPhone: "",
-    foodType: "Veg",
-    description: "",
-  });
 
-  const handleChange = (e) => {
-    setFoodData({
-      ...foodData,
-      [e.target.name]: e.target.value,
-    });
-  };
+    const [food, setFood] = useState({
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      const response = await API.post("/food/add", foodData);
-      window.location.href = "/foodlist";
-
-      alert(response.data.message);
-
-      setFoodData({
         foodName: "",
+
         quantity: "",
-        location: "",
-        expiry: "",
-        donorName: "",
-        donorPhone: "",
+
         foodType: "Veg",
-        description: "",
-      });
-    } catch (error) {
-      console.log(error);
-      alert("Food Donation Failed");
-    }
-  };
 
-  return (
-    <>
-      <Navbar />
+        location: "",
 
-      <div
-        style={{
-          width: "600px",
-          margin: "30px auto",
-          padding: "30px",
-          borderRadius: "10px",
-          backgroundColor: "#f5f5f5",
-          boxShadow: "0px 4px 8px rgba(0,0,0,0.2)",
-        }}
-      >
-        <h1
-          style={{
-            textAlign: "center",
-            color: "#2E7D32",
-          }}
-        >
-          Donate Food
-        </h1>
+        expiry: "",
 
-        <form onSubmit={handleSubmit}>
+        donorName: "",
 
-          <label>Food Name</label>
+        description: ""
 
-          <input
-            type="text"
-            name="foodName"
-            value={foodData.foodName}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+    });
 
-          <label>Quantity</label>
+    const handleChange = (e) => {
 
-          <input
-            type="text"
-            name="quantity"
-            value={foodData.quantity}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+        setFood({
 
-          <label>Location</label>
+            ...food,
 
-          <input
-            type="text"
-            name="location"
-            value={foodData.location}
-            onChange={handleChange}
-            required
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+            [e.target.name]: e.target.value
 
-          <label>Expiry Time</label>
+        });
 
-          <input
-            type="text"
-            name="expiry"
-            value={foodData.expiry}
-            onChange={handleChange}
-            placeholder="Example: Today 8 PM"
-            required
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+    };
 
-          <label>Donor Name</label>
+    const submitFood = async (e) => {
 
-          <input
-            type="text"
-            name="donorName"
-            value={foodData.donorName}
-            onChange={handleChange}
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+        e.preventDefault();
 
-          <label>Donor Phone</label>
+        try {
 
-          <input
-            type="text"
-            name="donorPhone"
-            value={foodData.donorPhone}
-            onChange={handleChange}
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          />
+            const token = localStorage.getItem("token");
 
-          <label>Food Type</label>
+            await axios.post(
 
-          <select
-            name="foodType"
-            value={foodData.foodType}
-            onChange={handleChange}
-            style={{ width: "100%", padding: "10px", marginBottom: "15px" }}
-          >
-            <option>Veg</option>
-            <option>Non-Veg</option>
-          </select>
+                "http://localhost:5000/api/food",
 
-          <label>Description</label>
+                food,
 
-          <textarea
-            name="description"
-            value={foodData.description}
-            onChange={handleChange}
-            rows="4"
-            style={{ width: "100%", padding: "10px", marginBottom: "20px" }}
-          ></textarea>
+                {
 
-          <button
-            type="submit"
-            style={{
-              width: "100%",
-              padding: "12px",
-              backgroundColor: "#2E7D32",
-              color: "white",
-              border: "none",
-              borderRadius: "5px",
-              fontSize: "16px",
-              cursor: "pointer",
-            }}
-          >
-            Donate Food
-          </button>
-        </form>
-      </div>
+                    headers: {
 
-      <Footer />
-    </>
-  );
+                        Authorization: `Bearer ${token}`
+
+                    }
+
+                }
+
+            );
+
+            alert("Food Donated Successfully!");
+
+            setFood({
+
+                foodName: "",
+
+                quantity: "",
+
+                foodType: "Veg",
+
+                location: "",
+
+                expiry: "",
+
+                donorName: "",
+
+                description: ""
+
+            });
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+            alert("Failed to donate food.");
+
+        }
+
+    };
+
+    return (
+
+        <>
+
+            <Navbar />
+
+            <div className="form-container">
+
+                <h2>🍱 Donate Food</h2>
+
+                <form onSubmit={submitFood}>
+
+                    <input
+                        type="text"
+                        name="foodName"
+                        placeholder="Food Name"
+                        value={food.foodName}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        name="quantity"
+                        placeholder="Quantity"
+                        value={food.quantity}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <select
+                        name="foodType"
+                        value={food.foodType}
+                        onChange={handleChange}
+                    >
+
+                        <option>Veg</option>
+
+                        <option>Non-Veg</option>
+
+                    </select>
+
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Location"
+                        value={food.location}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        name="expiry"
+                        placeholder="Expiry Time"
+                        value={food.expiry}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        name="donorName"
+                        placeholder="Donor Name"
+                        value={food.donorName}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <textarea
+                        name="description"
+                        placeholder="Description"
+                        value={food.description}
+                        onChange={handleChange}
+                    ></textarea>
+
+                    <button type="submit">
+
+                        Donate Food
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <Footer />
+
+        </>
+
+    );
+
 }
 
 export default DonateFood;

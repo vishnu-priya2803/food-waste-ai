@@ -1,115 +1,57 @@
-import Navbar from "../components/Navbar/Navbar";
-import Footer from "../components/Footer/Footer";
+import React from "react";
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer";
 
 function About() {
-  return (
-    <>
-      <Navbar />
 
-      <div
-        style={{
-          maxWidth: "1000px",
-          margin: "40px auto",
-          padding: "20px",
-        }}
-      >
-        <h1
-          style={{
-            textAlign: "center",
-            color: "#2E7D32",
-          }}
-        >
-          About AI Food Waste Redistribution
-        </h1>
+    return (
 
-        <p
-          style={{
-            fontSize: "18px",
-            textAlign: "justify",
-            lineHeight: "1.8",
-          }}
-        >
-          AI Food Waste Redistribution is a smart web application
-          developed to reduce food waste by connecting food donors,
-          NGOs, and volunteers. Every day, large quantities of
-          edible food are wasted while many people struggle to
-          access nutritious meals. This platform helps bridge that gap.
-        </p>
+        <>
+            <Navbar />
 
-        <br />
+            <div style={{ padding: "40px", minHeight: "80vh" }}>
 
-        <h2 style={{ color: "#2E7D32" }}>
-          🎯 Our Mission
-        </h2>
+                <h1 style={{ color: "#2E7D32" }}>
 
-        <p>
-          Our mission is to minimize food waste and ensure that
-          surplus food reaches people in need quickly and safely.
-        </p>
+                    About Our Project
 
-        <br />
+                </h1>
 
-        <h2 style={{ color: "#2E7D32" }}>
-          🤖 AI Features
-        </h2>
+                <p>
 
-        <ul>
-          <li>Food Expiry Prediction</li>
-          <li>Nearest NGO Recommendation</li>
-          <li>Volunteer Assignment</li>
-          <li>Food Priority Detection</li>
-          <li>Food Distribution Analytics</li>
-        </ul>
+                    AI Food Waste Redistribution System is designed to reduce
+                    food wastage by connecting food donors, NGOs and volunteers.
 
-        <br />
+                </p>
 
-        <h2 style={{ color: "#2E7D32" }}>
-          🌟 Key Features
-        </h2>
+                <br />
 
-        <ul>
-          <li>Food Donation</li>
-          <li>Food Request</li>
-          <li>NGO Registration</li>
-          <li>Volunteer Management</li>
-          <li>Real-Time Food Tracking</li>
-          <li>Secure Login System</li>
-          <li>Dashboard Reports</li>
-        </ul>
+                <h3>Our Mission</h3>
 
-        <br />
+                <p>
 
-        <h2 style={{ color: "#2E7D32" }}>
-          💻 Technologies Used
-        </h2>
+                    Deliver surplus food to needy people using Artificial
+                    Intelligence and smart volunteer allocation.
 
-        <ul>
-          <li>React.js</li>
-          <li>Node.js</li>
-          <li>Express.js</li>
-          <li>MongoDB</li>
-          <li>Axios</li>
-          <li>Bootstrap</li>
-        </ul>
+                </p>
 
-        <br />
+                <br />
 
-        <h2 style={{ color: "#2E7D32" }}>
-          ❤️ Benefits
-        </h2>
+                <h3>Our Vision</h3>
 
-        <ul>
-          <li>Reduces Food Waste</li>
-          <li>Supports NGOs</li>
-          <li>Helps Hungry People</li>
-          <li>Encourages Social Responsibility</li>
-          <li>Fast and Efficient Food Distribution</li>
-        </ul>
-      </div>
+                <p>
 
-      <Footer />
-    </>
-  );
+                    Build a hunger-free society by reducing food waste.
+
+                </p>
+
+            </div>
+
+            <Footer />
+        </>
+
+    );
+
 }
 
 export default About;

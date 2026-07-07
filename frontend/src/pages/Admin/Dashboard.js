@@ -1,118 +1,102 @@
-import {useEffect,useState} from "react";
-
-import API from "../../services/api";
+import React from "react";
 
 import Navbar from "../../components/Navbar/Navbar";
-
+import Sidebar from "../../components/Sidebar/Sidebar";
+import DashboardCards from "../../components/DashboardCards/DashboardCards";
+import FoodTable from "../../components/FoodTable/FoodTable";
+import FoodMap from "../../components/Map/FoodMap";
+import ChatBot from "../../components/ChatBot/ChatBot";
 import Footer from "../../components/Footer/Footer";
 
-function Dashboard(){
+import "./Admin.css";
 
-const[data,setData]=useState({});
+function Dashboard() {
 
-useEffect(()=>{
+    return (
 
-fetchDashboard();
+        <>
 
-},[]);
+            <Navbar />
 
-const fetchDashboard = async () => {
-  try {
-    const response = await API.get("/dashboard");
-    setData(response.data.dashboard);
-  } catch (error) {
-    console.log(error);
-  }
-};
+            <div className="admin-container">
 
-return(
+                <Sidebar />
 
-<>
+                <div className="admin-content">
 
-<Navbar/>
+                    <h1>
 
-<div
-style={{
-padding:"40px"
-}}
->
+                        🍱 Admin Dashboard
 
-<h1 align="center">
+                    </h1>
 
-Dashboard
+                    <p>
 
-</h1>
+                        Welcome to the AI Food Waste Redistribution System.
 
-<div
-style={{
-display:"flex",
-justifyContent:"space-around",
-marginTop:"40px",
-flexWrap:"wrap",
-gap:"20px"
-}}
->
+                    </p>
 
-<Card
-title="Total Donations"
-value={data.totalFood}
-/>
+                    {/* Dashboard Cards */}
 
-<Card
-title="Available Food"
-value={data.availableFood}
-/>
+                    <DashboardCards />
 
-<Card
-title="Delivered Food"
-value={data.deliveredFood}
-/>
+                    <br />
 
-<Card
-title="NGOs"
-value={data.ngoCount}
-/>
+                    {/* Food Donation Table */}
 
-<Card
-title="Volunteers"
-value={data.volunteerCount}
-/>
+                    <div className="dashboard-section">
 
-</div>
+                        <h2>
 
-</div>
+                            🍱 Food Donations
 
-<Footer/>
+                        </h2>
 
-</>
+                        <FoodTable />
 
-);
+                    </div>
 
-}
+                    <br />
 
-function Card({title,value}){
+                    {/* Google Map */}
 
-return(
+                    <div className="dashboard-section">
 
-<div
-style={{
-width:"220px",
-padding:"25px",
-background:"#2E7D32",
-color:"white",
-borderRadius:"10px",
-textAlign:"center",
-fontSize:"20px"
-}}
->
+                        <h2>
 
-<h3>{title}</h3>
+                            📍 Food Tracking
 
-<h1>{value}</h1>
+                        </h2>
 
-</div>
+                        <FoodMap />
 
-);
+                    </div>
+
+                    <br />
+
+                    {/* Chatbot */}
+
+                    <div className="dashboard-section">
+
+                        <h2>
+
+                            🤖 AI Assistant
+
+                        </h2>
+
+                        <ChatBot />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <Footer />
+
+        </>
+
+    );
 
 }
 

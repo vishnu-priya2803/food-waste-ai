@@ -1,120 +1,69 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import "./Navbar.css";
 
 function Navbar() {
+
+  const logout = () => {
+
+    localStorage.removeItem("token");
+
+    window.location.href = "/login";
+
+  };
+
   return (
-    <nav
-      style={{
-        backgroundColor: "#2E7D32",
-        padding: "15px 30px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-      }}
-    >
-      {/* Logo */}
-      <h2
-        style={{
-          color: "white",
-          margin: 0,
-        }}
-      >
+
+    <nav className="navbar">
+
+      <div className="logo">
+
         🍱 AI Food Waste
-      </h2>
 
-      {/* Navigation Links */}
-      <div>
-        <Link
-          to="/"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Home
-        </Link>
-
-        <Link
-          to="/donate"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Donate Food
-        </Link>
-
-        <Link
-          to="/foods"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Food List
-        </Link>
-
-        <Link
-          to="/dashboard"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Dashboard
-        </Link>
-
-        <Link
-          to="/about"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          About
-        </Link>
-
-        <Link
-          to="/contact"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Contact
-        </Link>
-
-        <Link
-          to="/login"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
-          Login
-        </Link>
-
-        <Link
-          to="/register"
-          style={{
-            backgroundColor: "#FF9800",
-            color: "white",
-            padding: "8px 15px",
-            borderRadius: "5px",
-            textDecoration: "none",
-          }}
-        >
-          Register
-        </Link>
       </div>
+
+      <ul className="nav-links">
+
+        <li>
+          <a href="/">Home</a>
+        </li>
+
+        <li>
+          <a href="/donate">Donate Food</a>
+        </li>
+
+        <li>
+          <a href="/ngo">NGOs</a>
+        </li>
+
+        <li>
+          <a href="/volunteer">Volunteers</a>
+        </li>
+
+        <li>
+          <a href="/dashboard">Dashboard</a>
+        </li>
+
+        <li>
+          <a href="/tracking">Tracking</a>
+        </li>
+
+        <li>
+          <a href="/profile">Profile</a>
+        </li>
+
+      </ul>
+
+      <button
+        className="logout-btn"
+        onClick={logout}
+      >
+        Logout
+      </button>
+
     </nav>
+
   );
+
 }
 
 export default Navbar;

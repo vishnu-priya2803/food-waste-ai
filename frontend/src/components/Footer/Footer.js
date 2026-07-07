@@ -1,61 +1,83 @@
+import React from "react";
+import "./Footer.css";
+
 function Footer() {
   return (
-    <footer
-      style={{
-        backgroundColor: "#2E7D32",
-        color: "white",
-        padding: "30px",
-        marginTop: "40px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-around",
-          flexWrap: "wrap",
-        }}
-      >
-        {/* Project Information */}
-        <div>
+    <footer className="footer">
+
+      <div className="footer-container">
+
+        {/* About */}
+        <div className="footer-section">
+
           <h2>AI Food Waste Redistribution</h2>
+
           <p>
-            Reducing food waste by connecting donors,
-            NGOs, and volunteers using AI.
+            Our mission is to reduce food waste by connecting donors,
+            NGOs, and volunteers through an AI-powered platform.
           </p>
+
         </div>
 
         {/* Quick Links */}
-        <div>
+        <div className="footer-section">
+
           <h3>Quick Links</h3>
-          <p>🏠 Home</p>
-          <p>🍱 Donate Food</p>
-          <p>📋 Available Food</p>
-          <p>👥 NGOs</p>
-          <p>🚚 Volunteers</p>
+
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+          </ul>
+
         </div>
 
         {/* Contact */}
-        <div>
-          <h3>Contact Us</h3>
-          <p>📍 Hyderabad, Telangana</p>
-          <p>📧 support@foodwaste.com</p>
-          <p>📞 +91 9876543210</p>
+        <div className="footer-section">
+
+          <h3>Contact</h3>
+
+          <p>Email: support@foodai.com</p>
+
+          <p>Phone: +91 8309684225</p>
+
+          <p>Hyderabad, Telangana</p>
+
         </div>
+
+        {/* Social */}
+        <div className="footer-section">
+
+          <h3>Follow Us</h3>
+
+          <div className="social-icons">
+
+            <a href="#">🌐</a>
+
+            <a href="#">📘</a>
+
+            <a href="#">📷</a>
+
+            <a href="#">💼</a>
+
+          </div>
+
+        </div>
+
       </div>
 
-      <hr
-        style={{
-          margin: "20px 0",
-          borderColor: "white",
-        }}
-      />
+      <hr />
 
-      <div style={{ textAlign: "center" }}>
+      <div className="footer-bottom">
+
         <p>
-          © 2026 AI Food Waste Redistribution System.
+          © {new Date().getFullYear()} AI Food Waste Redistribution System.
           All Rights Reserved.
         </p>
+
       </div>
+
     </footer>
   );
 }

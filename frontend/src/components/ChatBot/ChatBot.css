@@ -1,0 +1,197 @@
+/* =====================================
+   AI ChatBot Styles
+===================================== */
+
+.chatbot-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 370px;
+    height: 550px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+/* =====================================
+   Header
+===================================== */
+
+.chatbot-header {
+    background: #2E7D32;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+.chatbot-header h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.chatbot-header p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* =====================================
+   Chat Area
+===================================== */
+
+.chatbot-body {
+    flex: 1;
+    overflow-y: auto;
+    background: #f4f7fa;
+    padding: 15px;
+}
+
+/* =====================================
+   Messages
+===================================== */
+
+.message {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message.bot {
+    justify-content: flex-start;
+}
+
+.message span {
+    max-width: 75%;
+    padding: 12px 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+/* User Message */
+
+.message.user span {
+    background: #2E7D32;
+    color: white;
+}
+
+/* Bot Message */
+
+.message.bot span {
+    background: #e5e5e5;
+    color: black;
+}
+
+/* =====================================
+   Footer
+===================================== */
+
+.chatbot-footer {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chatbot-footer input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.chatbot-footer input:focus {
+    border-color: #2E7D32;
+}
+
+.chatbot-footer button {
+    margin-left: 10px;
+    background: #2E7D32;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.chatbot-footer button:hover {
+    background: #1B5E20;
+}
+
+/* =====================================
+   Floating Chat Button
+===================================== */
+
+.chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #2E7D32;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.1);
+    background: #1B5E20;
+}
+
+/* =====================================
+   Scrollbar
+===================================== */
+
+.chatbot-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatbot-body::-webkit-scrollbar-thumb {
+    background: #2E7D32;
+    border-radius: 10px;
+}
+
+.chatbot-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 768px) {
+
+    .chatbot-container {
+        width: 95%;
+        height: 80vh;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .chat-toggle {
+        width: 60px;
+        height: 60px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .chatbot-header h2 {
+        font-size: 20px;
+    }
+}
