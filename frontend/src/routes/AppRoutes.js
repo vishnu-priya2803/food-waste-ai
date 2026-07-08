@@ -25,10 +25,15 @@ import DonationHistory from "../pages/Donor/DonationHistory";
 import NGODashboard from "../pages/NGO/NGODashboard";
 import NGOProfile from "../pages/NGO/NGOProfile";
 import AcceptFood from "../pages/NGO/AcceptFood";
+import VolunteerDashboard from "../pages/volunteer/VolunteerDashboard";
+import AssignedFood from "../pages/volunteer/AssignedFood";
+import LiveTracking from "../pages/volunteer/LiveTracking";
 
 // Common Pages
 import Tracking from "../pages/Tracking/Tracking";
 import NotFound from "../pages/NotFound/NotFound";
+// Volunteer Pages
+
 
 function AppRoutes() {
   return (
@@ -72,6 +77,22 @@ function AppRoutes() {
         <Route path="/ngo/dashboard" element={<NGODashboard />} />
         <Route path="/ngo/profile" element={<NGOProfile />} />
         <Route path="/ngo/accept-food" element={<AcceptFood />} />
+        {/* Volunteer */}
+
+<Route
+  path="/volunteer/dashboard"
+  element={<VolunteerDashboard />}
+/>
+
+<Route
+  path="/volunteer/assigned-food"
+  element={<AssignedFood />}
+/>
+
+<Route
+  path="/volunteer/live-tracking"
+  element={<LiveTracking />}
+/>
 
         {/* Common */}
         <Route path="/tracking" element={<Tracking />} />

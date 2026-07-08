@@ -1,4 +1,5 @@
 import useAuth from "../../hooks/useAuth";
+import Profile from "../pages/Profile/Profile";
 
 function Profile() {
 
