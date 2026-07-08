@@ -8,7 +8,6 @@ import FoodMap from "../../components/Map/FoodMap";
 import ChatBot from "../../components/ChatBot/ChatBot";
 import Footer from "../../components/Footer/Footer";
 
-import "./Admin.css";
 
 function Dashboard() {
 

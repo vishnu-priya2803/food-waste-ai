@@ -63,23 +63,23 @@ const getDashboard = async (req, res) => {
 
       success: true,
 
-      dashboard: {
+     dashboard: {
 
-        totalFoods,
+  totalFood: totalFoods,
 
-        availableFoods,
+  availableFood: availableFoods,
 
-        acceptedFoods,
+  acceptedFood: acceptedFoods,
 
-        deliveredFoods,
+  deliveredFood: deliveredFoods,
 
-        totalNGOs,
+  ngoCount: totalNGOs,
 
-        totalVolunteers,
+  volunteerCount: totalVolunteers,
 
-        totalUsers
+  userCount: totalUsers
 
-      },
+},
 
       recentFoods,
 

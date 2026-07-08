@@ -37,28 +37,12 @@ router.get("/:id", getFoodById);
 // ==========================================
 
 // Donate Food
-router.post(
-  "/",
-  authMiddleware,
-  roleMiddleware("Donor", "Admin"),
-  addFood
-);
-
+router.post("/", addFood);
 // Update Food
-router.put(
-  "/:id",
-  authMiddleware,
-  roleMiddleware("Donor", "Admin"),
-  updateFood
-);
+router.put("/:id", updateFood);
 
 // Delete Food
-router.delete(
-  "/:id",
-  authMiddleware,
-  roleMiddleware("Donor", "Admin"),
-  deleteFood
-);
+router.delete("/:id", deleteFood);
 
 // ==========================================
 // NGO Routes

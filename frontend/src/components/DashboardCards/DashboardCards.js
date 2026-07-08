@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./DashboardCards.css";
 
+
 function DashboardCards() {
 
   const [dashboard, setDashboard] = useState({
@@ -18,26 +19,27 @@ function DashboardCards() {
   }, []);
 
   const getDashboard = async () => {
-    try {
+  try {
+    const token = localStorage.getItem("token");
 
-      const token = localStorage.getItem("token");
+    const res = await axios.get(
+      "http://localhost:5000/api/dashboard",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
-      const res = await axios.get(
-        "http://localhost:5000/api/dashboard",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+    console.log(res.data);   // <-- Add this line
 
-      setDashboard(res.data.dashboard);
+    console.log("Dashboard API Response:", res.data);
+setDashboard(res.data.dashboard);
 
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
+  } catch (error) {
+    console.log(error);
+  }
+};
   return (
 
     <div className="dashboard-cards">

@@ -7,7 +7,6 @@ import DashboardCards from "../../components/DashboardCards/DashboardCards";
 import Loader from "../../components/Loader/Loader";
 import Footer from "../../components/Footer/Footer";
 
-import "./Admin.css";
 
 function Reports(){
 

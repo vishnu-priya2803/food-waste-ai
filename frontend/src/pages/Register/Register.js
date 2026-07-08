@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 
-import "./Register.css";
 
 function Register() {
 
@@ -200,6 +199,12 @@ function Register() {
                     <Link to="/login"> Login</Link>
 
                 </p>
+                <p>
+  Don't have an account?{" "}
+  <Link to="/register">
+    Register
+  </Link>
+</p>
 
             </form>
 

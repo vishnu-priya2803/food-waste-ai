@@ -5,7 +5,6 @@ import Sidebar from "../../components/Sidebar/Sidebar";
 import ChatBot from "../../components/ChatBot/ChatBot";
 import Footer from "../../components/Footer/Footer";
 
-import "./Admin.css";
 
 function Chatbot() {
 

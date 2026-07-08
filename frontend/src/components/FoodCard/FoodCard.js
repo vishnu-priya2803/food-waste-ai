@@ -1,6 +1,5 @@
 import React from "react";
 import axios from "axios";
-import "./FoodCard.css";
 
 function FoodCard({ food, refreshFoods }) {
 

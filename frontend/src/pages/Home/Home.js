@@ -67,31 +67,7 @@ function Home() {
                 }}
             >
 
-                <h1
-                    style={{
-                        textAlign: "center",
-                        color: "#2E7D32"
-                    }}
-                >
 
-                    AI Food Waste Redistribution System
-
-                </h1>
-
-                <p
-                    style={{
-                        textAlign: "center",
-                        marginTop: "15px",
-                        color: "#555"
-                    }}
-                >
-
-                    Connecting Donors, NGOs, Volunteers and People
-                    through Artificial Intelligence.
-
-                </p>
-
-                <br />
 
                 <DashboardCards />
 

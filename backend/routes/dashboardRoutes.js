@@ -16,11 +16,5 @@ const roleMiddleware = require("../middleware/roleMiddleware");
 // ==========================================
 
 // Admin Dashboard
-router.get(
-  "/",
-  authMiddleware,
-  roleMiddleware("Admin"),
-  getDashboard
-);
-
+router.get("/", getDashboard);
 module.exports = router;

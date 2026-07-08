@@ -6,7 +6,6 @@ import Sidebar from "../../components/Sidebar/Sidebar";
 import Loader from "../../components/Loader/Loader";
 import Footer from "../../components/Footer/Footer";
 
-import "./Admin.css";
 
 function Users(){
 

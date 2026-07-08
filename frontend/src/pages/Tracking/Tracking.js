@@ -6,7 +6,6 @@ import Footer from "../../components/Footer/Footer";
 import FoodMap from "../../components/Map/FoodMap";
 import Loader from "../../components/Loader/Loader";
 
-import "./Tracking.css";
 
 function Tracking() {
 
